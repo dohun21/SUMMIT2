@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Summit Portfolio</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+
+<style>
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+margin:0;
+font-family:Arial, Helvetica, sans-serif;
+color:white;
+
+background: linear-gradient(
+135deg,
+#000000 0%,
+#050505 40%,
+#0a0a0a 70%,
+#140000 100%
+);
+
+min-height:100vh;
+}
+
+/* 상단바 */
+
+.top{
+display:flex;
+position:fixed;
+background:rgba(10,10,10,0.8);
+backdrop-filter:blur(12px);
+height:72px;
+justify-content:space-between;
+align-items:center;
+left:0;
+top:0;
+right:0;
+padding:0 40px;
+z-index:100;
+border-bottom:1px solid rgba(255,255,255,0.08);
+box-shadow:0 6px 25px rgba(0,0,0,0.7);
+}
+
+.profile{
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+.profile-img{
+width:46px;
+height:46px;
+border-radius:50%;
+overflow:hidden;
+border:2px solid #ff2d2d;
+}
+
+.profile-text{
+display:flex;
+flex-direction:column;
+}
+
+.name{
+font-size:15px;
+font-weight:bold;
+}
+
+.student{
+font-size:12px;
+color:#9ca3af;
+}
+
+.ul{
+padding:0;
+margin:0;
+display:flex;
+list-style:none;
+margin-right:40px;
+color:#d1d5db;
+}
+
+.ul li{
+margin-right:36px;
+font-size:16px;
+cursor:pointer;
+transition:0.25s;
+}
+
+.ul li:hover{
+color:#ff2d2d;
+transform:translateY(-2px);
+}
+
+.main-ttop{
+display:flex;
+width:70%;
+margin:0 auto;
+margin-top:140px;
+padding:20px;
+}
+
+.t{
+font-size:66px;
+color:#ff2d2d;
+}
+
+/* 섹션 */
+
+.section-title{
+width:70%;
+margin:120px auto 0 auto;
+font-size:28px;
+font-weight:bold;
+}
+
+.section-line{
+width:70%;
+margin:10px auto 20px auto;
+border-bottom:2px solid rgba(255,255,255,0.2);
+}
+
+.section{
+margin-top:20px;
+}
+
+/* 카드 */
+
+.main-top{
+display:flex;
+align-items:center;
+width:70%;
+margin:0 auto;
+margin-top:30px;
+padding:25px;
+background:rgba(17,24,39,0.85);
+border-radius:18px;
+transition:0.35s;
+border:1px solid rgba(255,255,255,0.05);
+}
+
+.main-top:hover{
+transform:translateY(-8px);
+box-shadow:0 10px 40px rgba(0,0,0,0.7);
+}
+
+/* 강조 */
+
+.active{
+border:1px solid #ff2d2d;
+box-shadow:0 10px 40px rgba(255,45,45,0.25);
+}
+
+.active .c{
+color:#ff2d2d;
+}
+
+.text{
+flex:1;
+}
+
+.s{
+font-size:14px;
+color:#9ca3af;
+padding-top:10px;
+}
+
+.c{
+font-size:24px;
+font-weight:bold;
+padding-bottom:10px;
+padding-top:10px;
+}
+
+/* 이미지 */
+
+.image{
+height:180px;
+width:240px;
+margin-left:20px;
+border-radius:20px;
+object-fit:cover;
+}
+
+/* 링크 버튼 */
+
+.link-box{
+margin-top:20px;
+}
+
+.link-box a{
+display:inline-block;
+background:#ff2d2d;
+color:black;
+padding:10px 18px;
+border-radius:8px;
+text-decoration:none;
+font-weight:bold;
+}
+
+/* 기술 스택 */
+
+.tech-stack{
+display:flex;
+gap:30px;
+margin-top:15px;
+flex-wrap:wrap;
+}
+
+.tech{
+display:flex;
+flex-direction:column;
+align-items:center;
+font-size:14px;
+color:#d1d5db;
+}
+
+.tech i{
+font-size:40px;
+margin-bottom:8px;
+}
+
+.plan-img{
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    margin: 30px auto;
+    border-radius: 14px;
+}
+.app-text{
+margin-bottom:20px;
+}
+
+.app-images{
+display:flex;
+flex-direction:column;
+gap:25px;
+width:100%;
+}
+
+.flow-img{
+width:100%;
+max-width:500px;
+margin:0 auto;
+border-radius:14px;
+display:block;
+}
+
+.app-row{
+display:flex;
+gap:20px;
+justify-content:center;
+flex-wrap:wrap;
+}
+
+.app-row img{
+width:48%;
+max-width:300px;
+border-radius:14px;
+object-fit:cover;
+}
+
+
+</style>
+
+</head>
+
+<body>
+
+<div class="top">
+
+<div class="profile">
+
+<div class="profile-img"></div>
+
+<div class="profile-text">
+<div class="name">김도훈</div>
+<div class="student">1104</div>
+</div>
+
+</div>
+
+<ul class="ul">
+<li onclick="move('intro')">자기소개</li>
+<li onclick="move('reason')">지원이유</li>
+<li onclick="move('planning')">기획</li>
+<li onclick="move('coding')">개발</li>
+<li onclick="move('design')">디자인</li>
+<li onclick="move('goal')">목표</li>
+
+
+</ul>
+
+</div>
+
+<div class="main-ttop">
+<h1 class="t">SUMMIT</h1>
+</div>
+
+<!-- 자기소개 -->
+
+<div class="section-title">자기소개</div>
+<div class="section-line"></div>
+
+<div class="section" id="intro">
+
+<div class="main-top">
+
+<div class="text">
+
+<div class="s"></div>
+
+<div class="c">저는 SUMMIT에서 열정적으로 또 열심히 배워서 선배님들과 같은 GOAT가 되고 싶은 25기 김도훈입니다!</div>
+
+<div>
+저는 차분한 성격으로 스스로 꼼꼼하고 성실하다고 생각합니다. 그래서 동아리 활동도 성실하게 참여할 수 있습니다.  그리고 누구보다도 열정만큼은 넘친다고 생각합니다. 동아리에 들어가게 된다면 정말 누구보다 열심히 제가 원하는 목표를 이루기 위해, 또 학교생활의 무료함과 스트레스를 동아리 활동을 통해 다 날려버릴 자신이 있습니다.  
+</div>
+
+<div class="s"></div>
+
+<div>
+
+</div>
+
+</div>
+
+
+</div>
+
+</div>
+
+<!-- 지원이유-->
+<div class="section-title">지원이유</div>
+<div class="section-line"></div>
+
+<div class="section" id="reason">
+
+<div class="main-top">
+
+<div class="text">
+
+<div class="s"></div>
+
+<div class="c"></div>
+ </div>
+
+<div>
+저는 디미고에 오기 전부터 경영학과를 꿈꾸며 들어왔습니다. 평소에도 사회 경제 뉴스를 좋아하며 미래에 아직 계획은 없지만 경영이라는 것을 해보고 싶은 저에게 SUMMIT이라는 동아리는 정말 필요하고 들어가고 싶은 동아리입니다. 요즘에는 또 주식에 관심이 생겨 관련 정보를 공부하고 있었는데, SUMMIT에서 하는 활동들이 정말 유익하고 도움이 많이 될것 같습니다. 아직 경제 지식은 많이 부족하지만 SUMMIT에 들어와 나중에 성공한 경영인이 될 수 있도록 열심히 배우고 싶습니다.
+</div>
+
+
+</div>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+<!-- 기획 능력 -->
+
+<div class="section-title">기획 경험</div>
+<div class="section-line"></div>
+
+<div class="section" id="planning">
+
+<div class="main-top">
+
+<div class="text">
+
+<div class="s">프로젝트를 직접 기획하고 만들어본 경험</div>
+
+<div class="c">저는 직접 문제를 해결하기 위해 프로젝트를 기획한 경험이 있습니다!!</div>
+
+<div>
+다음은 제가 직접 기획하고 활동한 프로젝트들 입니다. 저는 평소 환경 문제 중에서도 탄소 배출에 따른 환경문제에 관심을 가지고 있었고, 이 문제를 많은 사람들이 얼마나 심각한지 경각심을 가질 수 있도록 알리고 싶었습니다. 그래서 학교에서 코딩 동아리를 개설 후 친구들과 함께 자신이 예를 들어 어떤 대중교통을 이용하고 어떤 음식을 먹고 어떤 가전제품을 사용했는지 입력하면 얼마나 많이 탄소를 배출했는지 또 환경에는 어떤 영향을 주었는지 알려주는 간단한 웹사이트를 기획하고 만들어봤습니다.
+
+</div>
+
+<div class="s"></div>
+
+<div class="s"></div>
+
+<div>
+또한 저는 제 불편함을 해결해보고자 루틴 플래너 앱을 직접 기획하고 만들어본 경험이 있습니다.
+학교 생활을 하면서 공부 흐름이 정해져 있지 않고 이거했다 저거하는 들쭉날쭉한 공부 습관 때문에 열심히 공부해도 성적이 잘 나오지 않았던 적이 있습니다. 공부를 잘하는 친구들을 보니 다들 항상 정해진 순서와 방식으로 공부하는 루틴을 가지고 있었고 이를 보고 저도 루틴을 만들어 공부해보았고 실제로 성적이 향상되었습니다.이 경험에서 루틴을 통해 공부하는게 좋다는 것을 느끼고 공부 루틴앱을 찾아봤는데, 기존의 공부앱들은 단순한 타이머 또는 기록 위주, 어떻게 공부할지에 대한 흐름이나 방향 제시는 부족하였고 루틴 앱들은 생활중심 루틴이어서 공부에는 적용하기 힘들다는 것을 느꼈습니다.
+또 친구들과 대화하면서 저랑 비슷한 문제를 겪고 있는 친구들이 많다는 것을 느끼고 앱을 기획해보기로 했습니다.
+<div class="s"></div>
+
+
+
+</div>
+</div>
+
+</div>
+
+<div>
+
+</div>
+
+<div class="section-title">이미지</div>
+<div class="section-line"></div>
+
+<div class="section">
+
+<div class="main-top">
+
+<div class="app-images">
+
+<div class="app-text">
+다음은 앱을 만들때 구상했던 유저플로우와 앱 이미지의 일부입니다.
+</div>
+
+<img class="flow-img" src="image/userflow.png" alt="">
+
+<div class="app-row">
+<img src="image/time.png" alt="">
+<img src="image/routine.png" alt="">
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- 개발 -->
+
+<div class="section-title">개발</div>
+<div class="section-line"></div>
+
+<div class="section" id="coding">
+
+<div class="main-top">
+
+<div class="text">
+
+<div class="s">할 수 있는 프로그래밍 언어들</div>
+
+<div class="c">학습한 프로그래밍 기술</div>
+
+<div class="tech-stack">
+
+<div class="tech"><i class="devicon-python-plain colored"></i>Python</div>
+<div class="tech"><i class="devicon-c-plain colored"></i>C</div>
+<div class="tech"><i class="devicon-html5-plain colored"></i>HTML</div>
+<div class="tech"><i class="devicon-css3-plain colored"></i>CSS</div>
+<div class="tech"><i class="devicon-javascript-plain colored"></i>JavaScript</div>
+<div class="tech"><i class="devicon-typescript-plain colored"></i>TypeScript</div>
+<div class="tech"><i class="devicon-react-original colored"></i>React</div>
+
+</div>
+
+<div class="s">Learning Experience</div>
+
+<div>
+저는 학교 창업동아리와 코딩동아리에서 Python, C, HTML, CSS, JavaScript를 동아리 친구들과 함께 탄소발자국 계산기 웹사이트도 직접 만들어보고 동아리 선생님께 배운 내용을 토대로 서로 가르쳐주고 배우는 식으로 열심히 공부했습니다.
+</div>
+
+<div class="s"></div>
+
+<div>
+이후 코딩에 더 관심을 갖게 되면서 앱은 어떻게 만드는 것일까 궁금해져 MDN Web Docs와 노마드 코더, 조코딩 등 온라인 코딩 강의를 통해 react와 TypeScript도 혼자 열심히 관심을 갖고 공부했습니다.
+</div>
+
+<div class="s">Database</div>
+
+<div>
+앱을 만드는 과정에서 Database도 공부했습니다.  Firebase라는 DB의 장점을 알아보고 공부했습니다.
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- 디자인 -->
+
+<div class="section-title">디자인</div>
+<div class="section-line"></div>
+
+<div class="section" id="design">
+
+<div class="main-top">
+
+<div class="text">
+
+
+
+<div class="c">UI 디자인 경험</div>
+
+<div>
+Figma를 활용하여 다양한 웹사이트와 앱의 디자인을 해본 경험이 있습니다. 아래에 있는 Figma는 스터디 플래너 앱을 만들때 연습했던 디자인입니다.
+</div>
+
+<div class="link-box">
+<a href="https://www.figma.com/design/CnkBCSBOXMQ57hBJj030Fl/Untitled?node-id=0-1&p=f&t=TgwNyNT8dkiO0Ljl-0" target="_blank">
+Figma 디자인 보기
+</a>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="section-title">목표</div>
+<div class="section-line"></div>
+
+<div class="section">
+
+<div class="main-top">
+
+
+<div class="text">
+
+
+
+<div class="c">SUMMIT에서 이루고 싶은 목표와 하고 싶은것</div>
+
+<div>
+저는 우선 요즘 주식에 관심이 생겨 써밋에서 하는 활동 중 모의주식 투자가 기대되고 투자 대회도 정말 기대가 됩니다. 
+</div>
+
+<div class="s"></div>
+
+<div>
+전부터 금융과 관련한 서비스를 만들어보고 싶은 생각이 있었는데, 써밋에서 금융, 경제에 대한 기초적인 학습을 한 후 구체적으로 기획을 해서 한번 도전해보고 싶은 목표가 있습니다.
+</div>
+
+<div class="s"></div>
+
+<div>
+인스타에서 써밋 매거진 계정의 게시물들을 봤었는데 처음보고 너무 멋있어서 놀랐었습니다. 저도 써밋에 들어가 그런 매거진 제작이나 마케팅 디자인 활동도 하고 싶습니다. 
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+</div>
+
+</div>
+
+<script>
+
+function move(id){
+document.getElementById(id).scrollIntoView({
+behavior:"smooth"
+});
+}
+
+const cards = document.querySelectorAll(".main-top");
+
+window.addEventListener("scroll",()=>{
+
+let middle = window.innerHeight / 2;
+
+cards.forEach(card=>{
+
+let rect = card.getBoundingClientRect();
+
+if(rect.top < middle && rect.bottom > middle){
+
+cards.forEach(c=>c.classList.remove("active"));
+card.classList.add("active");
+
+}
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
